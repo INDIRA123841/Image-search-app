@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image search app</title>
+    <style>
+        *{
+          padding: 0;
+          margin: 0;
+          box-sizing: border-box;
+        }
+        body{
+           background: linear-gradient(150deg,rgb(191, 8, 191),aqua);
+           min-height: 150vh;
+        }
+        h1{
+            width: 100%;
+            display: flex;
+            text-align: center;
+            justify-content: center;
+            margin-top:80px;
+            margin-bottom: 40px;
+            color: azure;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            text-shadow: 3px 5px  6px rgb(239, 167, 167) ;
+
+        }
+        h1 img{
+            width: 30px;
+            margin-left: 10px;
+            
+        }
+        .search-box{
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 100%;
+            width: 600px;
+            margin: 10px auto;
+            height: 50px;
+            background-color: rgb(194, 160, 244);
+            border-radius: 30px;
+            box-shadow: 0 5px 10px rgb(79, 78, 78);
+        }
+        .search-box input{
+            flex: 1;
+            outline: none;
+            border: none;
+            background:transparent ;
+            padding: 0 20px;
+            font-size:20px;
+            color: rgb(64, 63, 63);
+            font-weight: 400;
+            border-bottom-left-radius: 30px;
+            border-top-left-radius: 30px;
+            
+           
+        }
+        
+        ::placeholder{
+            color: rgb(255, 255, 255);
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .search-box button{
+            width: 20%;
+            outline: none;
+            border: none;
+            background-color: rgb(202, 6, 156);
+            box-shadow: inset -5px 3px 10px rgb(205, 85, 153);
+            border-bottom-right-radius: 30px;
+            border-top-right-radius: 30px;
+            font-size: 15px;
+            color: white;
+            font-weight: 900;
+        }
+        .search-box button:hover{
+            cursor: pointer;
+            background-color: rgb(255, 17, 255);
+        }
+
+        .searchResult{
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            width: 90%;
+            margin: 50px auto;
+            gap: 30px;
+            
+        }
+        .searchResult img{
+            width: 100%;
+            height: 50vh;
+            border-radius: 6px;
+        }
+        .searchResult img:hover{
+            opacity: 0.8;
+        }
+        #uploadMore{
+            margin:20px auto;
+            justify-content: center;
+            padding: 15px 20px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            background-color:rgb(4, 182, 4);
+            font-size: 20px;
+            font-weight: 600;
+            color: white;
+            box-shadow: inset 2px 3px 10px rgb(143, 234, 53);
+            display: none;
+        }
+        #uploadMore:hover{
+            transform:rotate(-5deg) scale(1.06);
+            transition: 0.6s;
+            background-color: rgb(4, 172, 4);
+            cursor: pointer;
+        }
+        @media (prefers-color-scheme: dark){
+            body{
+                background:#6c6a6a;
+            }
+        }
+        @media (max-width:480px){
+            h1{
+                font-size: 8vw;
+                margin-left: 5px;
+            }
+          
+            .search-box {
+                width:90%;
+                margin-left: 20px;
+                height: 35px;
+                background-color: antiquewhite;
+               
+            }
+            .search-box input{
+                width: 50%;
+                color: black;
+                
+            }
+            ::placeholder{
+                color: black;
+                font-size: 4vw;
+            }
+            .search-box button{
+                 font-size: 3vw;
+            }
+            .searchResult{
+                grid-template-columns: 1fr 1fr;
+            }
+            .searchResult img{
+                height: 18vh;
+            }
+        }
+
+        
+    </style>
+</head>
+<body>
+    <h1> SEARCH IMAGE <img src="icons8-search-100.png" ></h1>
+    <div class="search-box">
+        <input type="text"placeholder="Search image here..." id="searchInput">
+        <button id="searchBtn">ENTER</button>
+    </div>
+    <div class="searchResult">
+
+    </div>
+    <button id="uploadMore">Upload more..</button>
+    <script src="app.js"></script>
+
+</body>
+</html>
